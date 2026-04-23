@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnFlow - 沉浸式在线学习平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#10B981',
+                        accent: '#F59E0B',
+                        neutral: '#6B7280',
+                        'neutral-light': '#F3F4F6',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                },
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .transition-all-300 {
+                transition: all 300ms ease-in-out;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white font-sans text-gray-800">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 bg-white shadow-sm z-50">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="text-primary text-2xl font-bold">LearnFlow</div>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#features" class="text-gray-600 hover:text-primary transition-all-300">功能</a>
+                <a href="#immersive" class="text-gray-600 hover:text-primary transition-all-300">沉浸式学习</a>
+                <a href="#interactive" class="text-gray-600 hover:text-primary transition-all-300">互动体验</a>
+                <a href="#personalized" class="text-gray-600 hover:text-primary transition-all-300">个性化路径</a>
+                <a href="#community" class="text-gray-600 hover:text-primary transition-all-300">社区</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="hidden md:block px-4 py-2 text-primary border border-primary rounded-lg hover:bg-primary hover:text-white transition-all-300">登录</button>
+                <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-all-300">注册</button>
+                <button class="md:hidden text-gray-600">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="pt-28 pb-16 md:pt-32 md:pb-24">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6 text-shadow">
+                        沉浸式学习体验<br>
+                        <span class="text-primary">让学习更高效</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 max-w-lg">
+                        专为大学生、研究生和在职学习者设计的智能学习平台，提供专注模式、互动内容和个性化学习路径，让你享受心流学习体验。
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button class="px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-all-300 flex items-center justify-center">
+                            <i class="fa fa-play-circle mr-2"></i> 开始学习之旅
+                        </button>
+                        <button class="px-6 py-3 border border-gray-300 rounded-lg hover:border-primary hover:text-primary transition-all-300 flex items-center justify-center">
+                            <i class="fa fa-info-circle mr-2"></i> 了解更多
+                        </button>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="relative">
+                        <div class="absolute -top-4 -left-4 w-32 h-32 bg-accent/10 rounded-full"></div>
+                        <div class="absolute -bottom-4 -right-4 w-40 h-40 bg-primary/10 rounded-full"></div>
+                        <video src="video/videos.mp4" autoplay muted loop class="w-full h-auto rounded-xl shadow-lg relative z-10">
+                            您的浏览器不支持视频播放
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心功能 -->
+    <section id="features" class="py-16 bg-neutral-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">核心功能模块</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">我们提供全方位的学习工具和功能，帮助你实现高效、深度、有趣的学习体验</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-all-300">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa fa-moon-o text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">沉浸式学习环境</h3>
+                    <p class="text-gray-600">专注模式、白噪音、番茄钟，打造无干扰学习空间</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-all-300">
+                    <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa fa-play-circle text-secondary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">互动式内容体验</h3>
+                    <p class="text-gray-600">交互式视频、虚拟实验室、情景化学习路径</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-all-300">
+                    <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa fa-map-o text-accent text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">个性化学习路径</h3>
+                    <p class="text-gray-600">智能学习地图、任务计划、数据统计与成就</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-all-300">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa fa-users text-blue-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">社区与协作学习</h3>
+                    <p class="text-gray-600">主题学习小组、实时协作空间、同伴互评</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-all-300">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa fa-lightbulb-o text-purple-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">辅助学习工具</h3>
+                    <p class="text-gray-600">集成笔记与高亮、智能学习助手、多端同步</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 沉浸式学习环境 -->
+    <section id="immersive" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=minimalist%20focused%20learning%20interface%20with%20white%20noise%20and%20pomodoro%20timer&image_size=landscape_4_3" alt="沉浸式学习环境" class="w-full h-auto rounded-xl shadow-lg">
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h2 class="text-3xl font-bold mb-6">沉浸式学习环境</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-eye-slash text-primary"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">专注模式</h3>
+                                <p class="text-gray-600">一键屏蔽网站外通知与干扰，提供白噪音、番茄钟、沉浸式背景，让你完全专注于学习内容。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-clone text-primary"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">无干扰界面</h3>
+                                <p class="text-gray-600">极简学习界面，可隐藏侧边栏、目录等非必要元素，减少视觉干扰，提高学习效率。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 互动式内容体验 -->
+    <section id="interactive" class="py-16 bg-neutral-light">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row-reverse items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=interactive%20learning%20experience%20with%20quizzes%20and%20simulations&image_size=landscape_4_3" alt="互动式内容体验" class="w-full h-auto rounded-xl shadow-lg">
+                </div>
+                <div class="md:w-1/2 md:pr-12">
+                    <h2 class="text-3xl font-bold mb-6">互动式内容体验</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-secondary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-video-camera text-secondary"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">交互式视频/课件</h3>
+                                <p class="text-gray-600">视频中嵌入即时测验、知识点弹窗、分支剧情选择，增强学习参与感。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-secondary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-flask text-secondary"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">虚拟实验室/模拟器</h3>
+                                <p class="text-gray-600">提供编程沙盒、电路仿真、商业模拟等实操环境，让学习更加直观。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-secondary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-map-signs text-secondary"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">情景化学习路径</h3>
+                                <p class="text-gray-600">以故事线、游戏化任务（主线/支线）串联知识点，引导学习进程，增加学习趣味性。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 个性化学习路径与进度管理 -->
+    <section id="personalized" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=personalized%20learning%20dashboard%20with%20progress%20tracking%20and%20analytics&image_size=landscape_4_3" alt="个性化学习路径" class="w-full h-auto rounded-xl shadow-lg">
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h2 class="text-3xl font-bold mb-6">个性化学习路径与进度管理</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-map-o text-accent"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">智能学习地图</h3>
+                                <p class="text-gray-600">根据目标（如“通过XX认证”）生成可视化学习路径，动态调整推荐内容。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-calendar-check-o text-accent"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">任务与计划</h3>
+                                <p class="text-gray-600">支持创建每日/每周学习计划，并与日历同步，帮助你合理安排学习时间。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-line-chart text-accent"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">数据统计与成就</h3>
+                                <p class="text-gray-600">详细的学习时长、进度、知识掌握度图谱、成就勋章与证书系统，让学习更有成就感。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 社区与协作学习 -->
+    <section id="community" class="py-16 bg-neutral-light">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row-reverse items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=online%20learning%20community%20with%20collaboration%20tools&image_size=landscape_4_3" alt="社区与协作学习" class="w-full h-auto rounded-xl shadow-lg">
+                </div>
+                <div class="md:w-1/2 md:pr-12">
+                    <h2 class="text-3xl font-bold mb-6">社区与协作学习</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-users text-blue-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">主题学习小组</h3>
+                                <p class="text-gray-600">用户可创建或加入小组，共享笔记、讨论问题，与志同道合的学习者一起进步。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-pencil text-blue-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">实时协作空间</h3>
+                                <p class="text-gray-600">支持多人实时编辑文档、代码，进行项目协作，提升团队学习效率。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-star text-blue-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">同伴互评</h3>
+                                <p class="text-gray-600">为作业、项目提供结构化互评工具与流程，通过反馈促进学习。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 辅助学习工具 -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ai%20learning%20assistant%20and%20note%20taking%20tools&image_size=landscape_4_3" alt="辅助学习工具" class="w-full h-auto rounded-xl shadow-lg">
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h2 class="text-3xl font-bold mb-6">辅助学习工具</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-sticky-note text-purple-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">集成笔记与高亮</h3>
+                                <p class="text-gray-600">可在学习内容上直接做笔记、高亮，并自动汇总到个人知识库，方便复习和回顾。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-robot text-purple-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">智能学习助手（AI）</h3>
+                                <p class="text-gray-600">24小时答疑、知识点总结、生成个性化测验，为你提供智能学习支持。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-sync text-purple-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">多端同步</h3>
+                                <p class="text-gray-600">在电脑、平板、手机间无缝切换，保持学习进度一致，随时随地学习。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行动号召 -->
+    <section class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6">开始你的沉浸式学习之旅</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">加入LearnFlow，体验高效、深度、有趣的学习方式，让学习成为一种享受</p>
+            <button class="px-8 py-4 bg-white text-primary font-semibold rounded-lg hover:bg-gray-100 transition-all-300 text-lg">
+                立即注册
+            </button>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">LearnFlow</h3>
+                    <p class="text-gray-400 mb-4">让学习更高效、更有趣的在线学习平台</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-all-300">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-all-300">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-all-300">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-all-300">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">功能</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#immersive" class="text-gray-400 hover:text-white transition-all-300">沉浸式学习环境</a></li>
+                        <li><a href="#interactive" class="text-gray-400 hover:text-white transition-all-300">互动式内容体验</a></li>
+                        <li><a href="#personalized" class="text-gray-400 hover:text-white transition-all-300">个性化学习路径</a></li>
+                        <li><a href="#community" class="text-gray-400 hover:text-white transition-all-300">社区与协作</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">资源</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">帮助中心</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">学习指南</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">常见问题</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">联系我们</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">订阅更新</h4>
+                    <p class="text-gray-400 mb-4">获取最新学习资源和平台更新</p>
+                    <div class="flex">
+                        <input type="email" placeholder="输入你的邮箱" class="px-4 py-2 rounded-l-lg w-full text-gray-800 focus:outline-none">
+                        <button class="bg-primary text-white px-4 py-2 rounded-r-lg hover:bg-primary/90 transition-all-300">
+                            订阅
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 LearnFlow. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-primary/90 transition-all-300">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 回到顶部按钮
+        const backToTopButton = document.querySelector('button.fixed');
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 滚动时显示/隐藏回到顶部按钮
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopButton.classList.remove('opacity-0');
+                backToTopButton.classList.add('opacity-100');
+            } else {
+                backToTopButton.classList.remove('opacity-100');
+                backToTopButton.classList.add('opacity-0');
+            }
+        });
+    </script>
+</body>
+</html>
